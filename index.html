@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>点击发音</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+  }
+  .word-item {
+    display: grid;
+    grid-template-columns: 200px auto; /* 关键改动：创建两个宽度相等的列 */
+    align-items: center;
+    gap: 15px; /* 列与列之间的间距 */
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+  }
+  .english-column {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .word {
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+  .speaker-icon {
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #007bff;
+    transition: color 0.2s ease;
+  }
+  .speaker-icon:hover {
+    color: #0056b3;
+  }
+  .speaker-icon::before {
+    content: "🔊";
+    margin-right: 5px;
+  }
+</style>
+</head>
+<body>
+
+<h1>点击发音</h1>
+
+<div class="word-list">
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">semiconductor</span>
+      <span class="speaker-icon" onclick="speak('semiconductor', 'en-US')"></span>
+    </div>
+    <span>半导体</span>
+  </div>
+  
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">problem</span>
+      <span class="speaker-icon" onclick="speak('problem', 'en-US')"></span>
+    </div>
+    <span>问题</span>
+  </div>
+  
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">technology</span>
+      <span class="speaker-icon" onclick="speak('technology', 'en-US')"></span>
+    </div>
+    <span>技术</span>
+  </div>
+  
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">solve</span>
+      <span class="speaker-icon" onclick="speak('solve', 'en-US')"></span>
+    </div>
+    <span>解决</span>
+  </div>
+  
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">hardware</span>
+      <span class="speaker-icon" onclick="speak('hardware', 'en-US')"></span>
+    </div>
+    <span>硬件</span>
+  </div>
+  
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">software</span>
+      <span class="speaker-icon" onclick="speak('software', 'en-US')"></span>
+    </div>
+    <span>软件</span>
+  </div>
+
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">experience</span>
+      <span class="speaker-icon" onclick="speak('experience', 'en-US')"></span>
+    </div>
+    <span>经验；经历</span>
+  </div>
+
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">failure</span>
+      <span class="speaker-icon" onclick="speak('failure', 'en-US')"></span>
+    </div>
+    <span>失败</span>
+  </div>
+
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">screwed up</span>
+      <span class="speaker-icon" onclick="speak('so long as', 'en-US')"></span>
+    </div>
+    <span>搞砸</span>
+  </div>
+  
+  <div class="word-item">
+    <div class="english-column">
+      <span class="word">experiment</span>
+      <span class="speaker-icon" onclick="speak('experiment', 'en-US')"></span>
+    </div>
+    <span>实验；试验</span>
+  </div>
+
+</div>
+
+<script>
+// 检查浏览器是否支持Speech Synthesis API
+if ('speechSynthesis' in window) {
+  const synth = window.speechSynthesis;
+
+  function speak(text, lang = 'en-US') { // 默认语言为美式英语
+    if (synth.speaking) {
+      console.log('正在发音，请稍候...');
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = lang; // 设置发音语言
+
+    synth.speak(utterance);
+
+    utterance.onend = function(event) {
+      console.log('发音结束。');
+    };
+
+    utterance.onerror = function(event) {
+      console.error('语音合成发生错误:', event.error);
+    };
+  }
+
+} else {
+  alert('抱歉，您的浏览器不支持语音合成功能。');
+}
+</script>
+
+</body>
+</html>
